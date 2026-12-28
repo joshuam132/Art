@@ -12,6 +12,6 @@ export async function POST(req: Request) {
     }),
   });
   const json = await res.json();
-  if (!json.status) return new Response("Payment could not start. Try again.", { status: 502 });
+    if (!json.status) return new Response(`Payment could not start: ${json.message}`, { status: 502 });
   return Response.redirect(json.data.authorization_url, 303);
 }
